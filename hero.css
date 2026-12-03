@@ -1,7 +1,8 @@
-/* The supplied photograph stays intact. A blurred copy fills only the space
-   outside its natural aspect ratio; the sharp image always uses contain. */
+/* Two generated canvases fill the actual desktop width. The hero never grows
+   taller than the photograph's full-width aspect, protecting its left subject. */
 .hero {
-  --hero-height: max(500px, calc(100svh - 88px));
+  --photo-height-ratio: .516037;
+  --hero-height: max(500px, min(calc(100svh - 89px), calc(100vw * var(--photo-height-ratio))));
   --hero-ink: #fff8e7;
   position: relative;
   isolation: isolate;
@@ -11,19 +12,11 @@
   color: var(--hero-ink);
   overflow: hidden;
 }
-.hero-backdrop {
-  position: absolute;
-  inset: -35px;
-  z-index: -3;
-  background: #211609 url('assets/hero.webp') center / cover no-repeat;
-  filter: blur(28px) brightness(.67);
-}
 .hero-image {
   position: absolute;
-  inset: 0 auto 0 50%;
-  width: min(100%, calc(var(--hero-height) * 1.776833));
+  inset: 0;
+  width: 100%;
   height: 100%;
-  transform: translateX(-50%);
   z-index: -2;
 }
 .hero-image img {
@@ -31,11 +24,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: left top;
 }
-@media (min-width: 901px) and (min-aspect-ratio: 17/10) {
-  .hero-image { mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+@media (min-width: 901px) and (min-aspect-ratio: 9/5) {
+  .hero { --photo-height-ratio: .3877855; }
 }
 .hero-vignette {
   position: absolute;
@@ -221,17 +214,10 @@
 @media (max-width: 900px) {
   .hero {
     height: auto;
-    min-height: calc(100svh - 76px);
+    min-height: calc(100svh - 89px);
     background: #19150e;
     display: flex;
     flex-direction: column;
-  }
-  .hero-backdrop {
-    inset: -20px -20px auto;
-    height: min(56svh, 560px);
-    background-image: url('assets/hero-mobile.webp');
-    background-position: center 30%;
-    filter: blur(24px) brightness(.6);
   }
   .hero-image {
     display: block;
@@ -274,11 +260,13 @@
   .hero-signature { margin-top: 25px; font-size: .75rem; }
   .hero-bottom-label { display: none; }
 }
+@media (max-width: 800px) {
+  .hero { min-height: calc(100svh - 77px); }
+}
 @media (min-width: 641px) and (max-width: 900px) and (orientation: landscape) {
-  .hero { display: block; min-height: 560px; }
+  .hero { display: block; min-height: 560px; background: #19150e url('assets/hero-fullwidth.webp') center / cover no-repeat; }
   .hero-image { position: absolute; inset: 0; height: 100%; width: 48%; }
   .hero-image::after { background: linear-gradient(90deg, transparent 75%, #19150e); }
-  .hero-backdrop { height: 100%; background-image: url('assets/hero.webp'); }
   .hero-layout { width: calc(100% - 48px); min-height: 560px; justify-content: flex-end; }
   .hero-copy { width: 51%; padding: 30px 0; }
   .hero h1 { font-size: 4.85vw; }
@@ -286,9 +274,8 @@
   .hero-buttons { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 @media (max-width: 640px) {
-  .hero { min-height: calc(100svh - 72px); }
+  .hero { min-height: calc(100svh - 73px); }
   .hero-image { height: clamp(270px, 43svh, 420px); }
-  .hero-backdrop { height: clamp(290px, 46svh, 450px); }
   .hero-layout { width: calc(100% - 40px); }
   .hero-copy { padding: 13px 0 30px; }
   .hero h1 { font-size: clamp(2.1rem, 7.6vw, 3rem); margin-bottom: 14px; letter-spacing: -.035em; }
