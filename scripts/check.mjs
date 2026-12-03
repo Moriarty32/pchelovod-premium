@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const html=await fs.readFile('dist/index.html','utf8');
+const css=await fs.readFile('dist/styles.css','utf8');
+const refs=[...html.matchAll(/(?:src|href)="([^"#]+)"/g),...css.matchAll(/url\('([^']+)'\)/g)].map(m=>m[1]);
+for(const ref of refs) if(!ref.startsWith('http')) await fs.access(path.join('dist',ref));
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs');
+for(const anchor of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(anchor[1]),'Missing target: '+anchor[1]);
+assert.equal((html.match(/<h1\b/g)||[]).length,1);
+console.log('PASS: local assets, anchors, unique IDs, one primary heading.');

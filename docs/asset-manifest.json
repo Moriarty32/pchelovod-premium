@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "asset": "dist/assets/hero.webp"
+  },
+  "linden": {
+    "sourceWidth": 1254,
+    "sourceHeight": 1254,
+    "asset": "dist/assets/linden.webp"
+  },
+  "buckwheat": {
+    "sourceWidth": 1254,
+    "sourceHeight": 1254,
+    "asset": "dist/assets/buckwheat.webp"
+  },
+  "comb": {
+    "sourceWidth": 1254,
+    "sourceHeight": 1254,
+    "asset": "dist/assets/comb.webp"
+  },
+  "apiary": {
+    "sourceWidth": 1774,
+    "sourceHeight": 887,
+    "asset": "dist/assets/apiary.webp"
+  },
+  "gift": {
+    "sourceWidth": 1536,
+    "sourceHeight": 1024,
+    "asset": "dist/assets/gift.webp"
+  }
+}

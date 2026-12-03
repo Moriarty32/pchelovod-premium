@@ -1,0 +1,15 @@
+{
+  "name": "pchelovod-client-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ПЧЕЛОВОД — авторский мёд с частной пасеки",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "sharp": "^0.34.0"
+  }
+}
