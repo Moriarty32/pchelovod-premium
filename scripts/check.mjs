@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const html=await fs.readFile('dist/index.html','utf8');
-const css=(await Promise.all(['styles.css','hero.css'].map(file=>fs.readFile('dist/'+file,'utf8')))).join('\n');
+const css=(await Promise.all(['styles.css','hero.css','typography.css'].map(file=>fs.readFile('dist/'+file,'utf8')))).join('\n');
 const refs=[...html.matchAll(/(?:src|href|srcset)="([^"#]+)"/g),...css.matchAll(/url\('([^']+)'\)/g)].map(m=>m[1]);
 for(const ref of refs) if(!ref.startsWith('http')) await fs.access(path.join('dist',ref.split('?')[0]));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
