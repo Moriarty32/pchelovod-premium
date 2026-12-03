@@ -12,9 +12,11 @@
   <meta property="og:url" content="https://moriarty32.github.io/pchelovod-premium/">
   <link rel="canonical" href="https://moriarty32.github.io/pchelovod-premium/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width: 900px)" fetchpriority="high">
   <link rel="preload" as="font" href="assets/oswald-cyrillic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero.css">
   <title>ПЧЕЛОВОД — натуральный мёд с характером</title>
 </head>
 <body>
@@ -43,10 +45,20 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-image"><source media="(max-width: 640px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="Основатель пасеки в тёмной куртке пчеловода в золотом свете" width="2048" height="1152" fetchpriority="high"></picture>
-      <div class="hero-vignette"></div>
-      <div class="container hero-layout"><div class="hero-copy"><p class="eyebrow dark-eyebrow"><span></span>ЧАСТНАЯ ПАСЕКА. ЛИЧНЫЙ ХАРАКТЕР.</p><h1 id="hero-title">НАТУРАЛЬНЫЙ<br>МЁД С <em>ХАРАКТЕРОМ</em></h1><p class="hero-description">Авторский мёд с моей частной пасеки.<br>Чистый, настоящий. Без лишних слов.</p><div class="hero-buttons"><a class="button button-ink" href="#honey"><svg><use href="#i-bag"/></svg>Выбрать свой мёд</a><a class="story-link" href="#story"><span class="play-icon">▷</span>Познакомимся?</a></div><div class="hero-signature"><span class="signature-line"></span>ЗА КАЖДОЙ БАНКОЙ — МОЁ ИМЯ</div></div></div>
-      <div class="hero-bottom-label">ПРИРОДА СОЗДАЁТ. ПЧЕЛОВОД БЕРЕЖЁТ.</div>
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <picture class="hero-image"><source media="(max-width: 900px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="Пчеловод со сложенными руками на своей пасеке в золотом закатном свете" width="1672" height="941" fetchpriority="high"></picture>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">АВТОРСКИЙ МЁД С ЧАСТНОЙ ПАСЕКИ</p>
+          <h1 id="hero-title"><span>НАТУРАЛЬНЫЙ МЁД.</span><em>С ХАРАКТЕРОМ.</em></h1>
+          <p class="hero-description">Липовый, гречишный или сотовый —<br>найдите свой вкус настоящего мёда.</p>
+          <div class="hero-offer"><strong>от 700 ₽</strong><span>за банку 500 г</span></div>
+          <div class="hero-buttons"><a class="button hero-primary" href="#honey"><svg aria-hidden="true"><use href="#i-bag"/></svg>Выбрать свой мёд</a><a class="story-link" href="#story">История пчеловода</a></div>
+          <div class="hero-signature"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>ЗА КАЖДОЙ БАНКОЙ — МОЁ ИМЯ</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom-label" aria-hidden="true">ПРИРОДА СОЗДАЁТ. ПЧЕЛОВОД БЕРЕЖЁТ.</div>
     </section>
 
     <div class="trust-bar"><div class="container trust-grid"><div><svg><use href="#i-hive"/></svg><p><strong>Своя пасека</strong><span>Знакомство с тем, кто делает мёд</span></p></div><div><svg><use href="#i-shield"/></svg><p><strong>Личное внимание</strong><span>От заботы о пчёлах до вашей банки</span></p></div><div><svg><use href="#i-leaf"/></svg><p><strong>Ничего лишнего</strong><span>В центре внимания — сам мёд</span></p></div></div></div>

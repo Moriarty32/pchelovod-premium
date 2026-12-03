@@ -9,9 +9,29 @@ page.on('response', r => {if(r.status()>=400) errors.push(`${r.status()} ${r.url
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 await page.evaluate(() => document.fonts.ready);
 await fs.mkdir('artifacts',{recursive:true});
+// The full photograph and the purchase action must fit common monitor shapes.
+for (const [width,height] of [[1024,768],[1280,720],[1366,600],[1440,900],[1920,1080],[2560,1080],[3840,2160]]) {
+  await page.setViewportSize({width,height});
+  const hero = await page.evaluate(() => {
+    const image=document.querySelector('.hero-image img');
+    const r=image.getBoundingClientRect();
+    const scale=Math.min(r.width/image.naturalWidth,r.height/image.naturalHeight);
+    const left=r.left+(r.width-image.naturalWidth*scale)/2;
+    const top=r.top+(r.height-image.naturalHeight*scale)/2;
+    const c=document.querySelector('.hero').getBoundingClientRect();
+    const button=document.querySelector('.hero-primary').getBoundingClientRect();
+    return {image:{left,top,right:left+image.naturalWidth*scale,bottom:top+image.naturalHeight*scale},hero:{left:c.left,top:c.top,right:c.right,bottom:c.bottom},button:{top:button.top,bottom:button.bottom},subjectRight:left+803*scale,copyLeft:document.querySelector('.hero-copy').getBoundingClientRect().left};
+  });
+  assert.ok(hero.image.left>=hero.hero.left-1 && hero.image.right<=hero.hero.right+1 && hero.image.top>=hero.hero.top-1 && hero.image.bottom<=hero.hero.bottom+1,`Photograph cropped at ${width}×${height}`);
+  assert.ok(hero.subjectRight<=hero.copyLeft,`Text overlaps the man at ${width}×${height}`);
+  assert.ok(hero.button.top>=0 && hero.button.bottom<=height,`Purchase button below the fold at ${width}×${height}`);
+  console.log('Hero photo and CTA:',width,height,'OK');
+}
 for (const width of [320,390,640,768,1024,1440,1920]) {
   await page.setViewportSize({width,height:1000});
+  await page.evaluate(() => { for (const image of document.images) image.loading = 'eager'; });
   await page.evaluate(async () => {for (let y=0;y<document.body.scrollHeight;y+=700){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,20));}window.scrollTo(0,0);});
+  await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0), null, {timeout: 10000});
   const metrics = await page.evaluate(() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)}));
   assert.ok(metrics.scroll<=metrics.width,`Horizontal overflow at ${width}: ${metrics.scroll}`);
   assert.equal(metrics.images.length,0,`Unloaded images at ${width}: ${metrics.images}`);
