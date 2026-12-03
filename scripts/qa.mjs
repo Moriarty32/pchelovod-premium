@@ -9,21 +9,30 @@ page.on('response', r => {if(r.status()>=400) errors.push(`${r.status()} ${r.url
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 await page.evaluate(() => document.fonts.ready);
 await fs.mkdir('artifacts',{recursive:true});
-// The full photograph and the purchase action must fit common monitor shapes.
-for (const [width,height] of [[1024,768],[1280,720],[1366,600],[1440,900],[1920,1080],[2560,1080],[3840,2160]]) {
+// Edge-to-edge photographs must preserve the head, hood and folded arms.
+for (const [width,height] of [[1024,768],[1280,720],[1366,600],[1440,900],[1920,1080],[1920,1000],[2560,1080],[3840,2160]]) {
   await page.setViewportSize({width,height});
+  await page.waitForFunction(() => {
+    const image=document.querySelector('.hero-image img');
+    const expected=matchMedia('(min-aspect-ratio: 9/5)').matches?'hero-ultrawide.webp':'hero-fullwidth.webp';
+    return image.complete && image.naturalWidth>0 && image.currentSrc.endsWith(expected);
+  });
   const hero = await page.evaluate(() => {
     const image=document.querySelector('.hero-image img');
     const r=image.getBoundingClientRect();
-    const scale=Math.min(r.width/image.naturalWidth,r.height/image.naturalHeight);
-    const left=r.left+(r.width-image.naturalWidth*scale)/2;
-    const top=r.top+(r.height-image.naturalHeight*scale)/2;
+    const scale=Math.max(r.width/image.naturalWidth,r.height/image.naturalHeight);
+    const left=r.left;
+    const top=r.top;
+    const wide=image.currentSrc.endsWith('hero-ultrawide.webp');
+    const subject=wide?{left:24,top:18,right:660,bottom:735}:{left:28,top:35,right:751,bottom:855};
     const c=document.querySelector('.hero').getBoundingClientRect();
     const button=document.querySelector('.hero-primary').getBoundingClientRect();
-    return {image:{left,top,right:left+image.naturalWidth*scale,bottom:top+image.naturalHeight*scale},hero:{left:c.left,top:c.top,right:c.right,bottom:c.bottom},button:{top:button.top,bottom:button.bottom},subjectRight:left+803*scale,copyLeft:document.querySelector('.hero-copy').getBoundingClientRect().left};
+    return {imageBox:{left:r.left,right:r.right},hero:{left:c.left,top:c.top,right:c.right,bottom:c.bottom},button:{top:button.top,bottom:button.bottom},subject:{left:left+subject.left*scale,top:top+subject.top*scale,right:left+subject.right*scale,bottom:top+subject.bottom*scale},copyLeft:document.querySelector('.hero-copy').getBoundingClientRect().left,blurredFiller:!!document.querySelector('.hero-backdrop')};
   });
-  assert.ok(hero.image.left>=hero.hero.left-1 && hero.image.right<=hero.hero.right+1 && hero.image.top>=hero.hero.top-1 && hero.image.bottom<=hero.hero.bottom+1,`Photograph cropped at ${width}×${height}`);
-  assert.ok(hero.subjectRight<=hero.copyLeft,`Text overlaps the man at ${width}×${height}`);
+  assert.ok(Math.abs(hero.imageBox.left-hero.hero.left)<1 && Math.abs(hero.imageBox.right-hero.hero.right)<1,`Photograph does not span the width at ${width}×${height}`);
+  assert.equal(hero.blurredFiller,false,'Blurred edge filler remains');
+  assert.ok(hero.subject.left>=hero.hero.left && hero.subject.top>=hero.hero.top && hero.subject.bottom<=hero.hero.bottom+1,`Head, hood or arms cropped at ${width}×${height}`);
+  assert.ok(hero.subject.right<=hero.copyLeft,`Text overlaps the man at ${width}×${height}`);
   assert.ok(hero.button.top>=0 && hero.button.bottom<=height,`Purchase button below the fold at ${width}×${height}`);
   console.log('Hero photo and CTA:',width,height,'OK');
 }

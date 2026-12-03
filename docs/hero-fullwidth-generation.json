@@ -1,0 +1,413 @@
+{
+  "tool": "built-in imagegen",
+  "primaryMonitorPixels": [
+    1920,
+    1080
+  ],
+  "windowsWorkingAreaPixels": [
+    1920,
+    1032
+  ],
+  "headerCssPixels": 89,
+  "files": [
+    {
+      "key": "hero-fullwidth",
+      "editTarget": "output/imagegen/hero.png",
+      "prompt": "Use case: identity-preserve / background outpainting. Edit target is the attached approved existing photograph of a young beekeeper, NOT a new person. Deliver one extremely high-quality photorealistic full-width website hero photograph, landscape exact target 3840 x 1984 pixels (aspect 1.9355:1). The actual measured website hero is 1920 x 991 pixels under an 89px header; this image must fill it edge to edge. Primary operation: EXTEND THE EXISTING ENVIRONMENT to the right to make this wider aspect ratio. Preserve the existing man's FACE, exact age, hairline, skin, facial shape and features, expression, BODY SIZE, stocky natural torso, folded arm pose, hands, beekeeper hood and charcoal technical jacket EXACTLY as in the input photo. Do not redesign, reimagine, beautify, slim, muscularize or change him. Keep the same warm golden rim lighting and familiar existing apiary scene, sunset and leaves at top-left. Preserve the ENTIRE existing man from fully visible hair with 4 percent breathing room above through all of his folded arms and lower torso, hood fully in frame, located in LEFT 43 percent of frame. Keep the source image's human figure untouched as far as possible; only outpaint environment, do not crop the original human. Source is a golden sunset apiary, continue it organically all the way to right edge: warm honey amber atmospheric sky across upper background, soft defocused authentic wooden beehives and meadow across lower background, rich dark burnt ochre far-right corners. RIGHT 55 percent must be soft and uncluttered medium-dark amber negative space for cream-and-gold HTML headings and a button. It is an actual coherent photographic environment across the ENTIRE frame, no blurry sidebar filler, no artificial frame, no seams, no flat gradient panel, no copied/mirrored scenery, no extra person. Realistic luxury editorial photography with visible original skin texture, cinematic warm golden light. NO TEXT, NO LOGOS, no UI, no lettering or watermark.",
+      "original": "output/imagegen/hero-fullwidth.png",
+      "web": "dist/assets/hero-fullwidth.webp",
+      "actualPixels": [
+        1746,
+        901
+      ]
+    },
+    {
+      "key": "hero-ultrawide",
+      "editTarget": "output/imagegen/hero.png",
+      "prompt": "Use case: identity-preserve / background outpainting. Edit target: the attached approved existing photograph. Create an ULTRAWIDE panorama in exact target 3840 x 1488 pixels (aspect 2.58065:1), high native detail, intended to fill a measured 2560 x 991 pixel website hero edge to edge. Change ONLY the canvas width and expand the EXISTING golden sunset apiary environment to the right. The exact existing young man's face, body proportions, age, stocky torso, facial details, skin texture, short hair, expression, folded arm pose, hands, original jacket and hood, and golden rim light MUST remain identical to the input. Preserve the whole existing visible person from hair to lower torso with all folded arms and hood fully visible and small 4 percent top headroom; do not make a new man, do not beautify, slim, add muscle or change clothing or pose. Position his existing full figure in the LEFT 37 percent of the panoramic canvas at its original relative height (roughly 94 percent of image height), NOT a small distant person. Continue original sunset, bokeh leaves at far top-left, defocused wooden hives and meadow naturally across the remaining panoramic space. RIGHT 60 percent is soft uncluttered medium-dark amber with coherent photographic depth, suitable for overlaying cream-and-gold HTML text. Premium golden honey light and dark burnt-amber edges, recognizably the same scene as the supplied image. No artificial blurry sidebars, no seams, no tiling, no flat colored extension, no frame, no collage. This is one coherent ultra-wide photograph. NO TEXT, no logos, no letters, no UI, no watermark, no additional people.",
+      "original": "output/imagegen/hero-ultrawide.png",
+      "web": "dist/assets/hero-ultrawide.webp",
+      "actualPixels": [
+        2014,
+        781
+      ]
+    }
+  ],
+  "measurementsBefore": [
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1366,
+        680
+      ],
+      "imageBox": [
+        1208.23,
+        680
+      ],
+      "original": [
+        1672,
+        941
+      ],
+      "sideSpace": 157.77
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1440,
+        812
+      ],
+      "imageBox": [
+        1440,
+        812
+      ],
+      "original": [
+        1672,
+        941
+      ],
+      "sideSpace": 0
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1920,
+        992
+      ],
+      "imageBox": [
+        1762.61,
+        992
+      ],
+      "original": [
+        1672,
+        941
+      ],
+      "sideSpace": 157.39
+    },
+    {
+      "viewport": [
+        2560,
+        1080
+      ],
+      "headerHeight": 89,
+      "hero": [
+        2560,
+        992
+      ],
+      "imageBox": [
+        1762.61,
+        992
+      ],
+      "original": [
+        1672,
+        941
+      ],
+      "sideSpace": 797.39
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "headerHeight": 89,
+      "hero": [
+        2560,
+        1352
+      ],
+      "imageBox": [
+        2402.27,
+        1352
+      ],
+      "original": [
+        1672,
+        941
+      ],
+      "sideSpace": 157.73
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "headerHeight": 89,
+      "hero": [
+        3840,
+        2072
+      ],
+      "imageBox": [
+        3681.59,
+        2072
+      ],
+      "original": [
+        1672,
+        941
+      ],
+      "sideSpace": 158.41
+    }
+  ],
+  "measurementsAfter": [
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1024,
+        528.421875
+      ],
+      "imageBox": [
+        1024,
+        528.421875
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 502
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1280,
+        631
+      ],
+      "imageBox": [
+        1280,
+        631
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 568.421875
+    },
+    {
+      "viewport": [
+        1366,
+        600
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1366,
+        511
+      ],
+      "imageBox": [
+        1366,
+        511
+      ],
+      "source": "hero-ultrawide.webp",
+      "sourcePixels": [
+        2014,
+        781
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 492.640625
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1366,
+        679
+      ],
+      "imageBox": [
+        1366,
+        679
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 603.515625
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1440,
+        743.078125
+      ],
+      "imageBox": [
+        1440,
+        743.078125
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 642.1875
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1920,
+        990.78125
+      ],
+      "imageBox": [
+        1920,
+        990.78125
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 800.609375
+    },
+    {
+      "viewport": [
+        1920,
+        1000
+      ],
+      "headerHeight": 89,
+      "hero": [
+        1920,
+        744.546875
+      ],
+      "imageBox": [
+        1920,
+        744.546875
+      ],
+      "source": "hero-ultrawide.webp",
+      "sourcePixels": [
+        2014,
+        781
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 677.484375
+    },
+    {
+      "viewport": [
+        2560,
+        1080
+      ],
+      "headerHeight": 89,
+      "hero": [
+        2560,
+        991
+      ],
+      "imageBox": [
+        2560,
+        991
+      ],
+      "source": "hero-ultrawide.webp",
+      "sourcePixels": [
+        2014,
+        781
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 836.84375
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "headerHeight": 89,
+      "hero": [
+        2560,
+        1321.046875
+      ],
+      "imageBox": [
+        2560,
+        1321.046875
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 1001.875
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "headerHeight": 89,
+      "hero": [
+        3840,
+        1981.578125
+      ],
+      "imageBox": [
+        3840,
+        1981.578125
+      ],
+      "source": "hero-fullwidth.webp",
+      "sourcePixels": [
+        1746,
+        901
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 1367.3125
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "headerHeight": 73,
+      "hero": [
+        390,
+        771
+      ],
+      "imageBox": [
+        390,
+        362.90625
+      ],
+      "source": "hero-mobile.webp",
+      "sourcePixels": [
+        900,
+        844
+      ],
+      "sideSpace": 0,
+      "blurredFiller": false,
+      "ctaBottom": 758.703125
+    }
+  ]
+}

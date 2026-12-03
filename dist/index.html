@@ -8,11 +8,12 @@
   <meta property="og:title" content="ПЧЕЛОВОД — натуральный мёд с характером">
   <meta property="og:description" content="Авторский мёд. Частная пасека. Ничего лишнего.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://moriarty32.github.io/pchelovod-premium/assets/hero.webp">
+  <meta property="og:image" content="https://moriarty32.github.io/pchelovod-premium/assets/hero-fullwidth.webp">
   <meta property="og:url" content="https://moriarty32.github.io/pchelovod-premium/">
   <link rel="canonical" href="https://moriarty32.github.io/pchelovod-premium/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-fullwidth.webp" media="(min-width: 901px) and (aspect-ratio < 9/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-ultrawide.webp" media="(min-width: 901px) and (min-aspect-ratio: 9/5)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width: 900px)" fetchpriority="high">
   <link rel="preload" as="font" href="assets/oswald-cyrillic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -45,8 +46,7 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-      <picture class="hero-image"><source media="(max-width: 900px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="Пчеловод со сложенными руками на своей пасеке в золотом закатном свете" width="1672" height="941" fetchpriority="high"></picture>
+      <picture class="hero-image"><source media="(max-width: 900px)" srcset="assets/hero-mobile.webp"><source media="(min-aspect-ratio: 9/5)" srcset="assets/hero-ultrawide.webp"><img src="assets/hero-fullwidth.webp" alt="Пчеловод со сложенными руками на своей пасеке в золотом закатном свете" width="1746" height="901" fetchpriority="high"></picture>
       <div class="hero-vignette" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div class="hero-copy">

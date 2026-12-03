@@ -1,10 +1,10 @@
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
-const inputs = Object.fromEntries(['hero','linden','buckwheat','comb','apiary','gift'].map(key => [key, 'output/imagegen/' + key + '.png']));
+const inputs = Object.fromEntries(['hero','linden','buckwheat','comb','apiary','gift','hero-fullwidth','hero-ultrawide'].map(key => [key, 'output/imagegen/' + key + '.png']));
 for (const [key,file] of Object.entries(inputs)) {
  const meta = await sharp(file).metadata();
- const width = key === 'hero' ? 1920 : key === 'apiary' ? 1920 : key === 'gift' ? 1400 : 900;
- await sharp(file).resize({width,withoutEnlargement:true}).webp({quality:key==='hero'?88:85,effort:6}).toFile('dist/assets/'+key+'.webp');
+ const width = key.startsWith('hero-') ? 3840 : key === 'hero' ? 1920 : key === 'apiary' ? 1920 : key === 'gift' ? 1400 : 900;
+ await sharp(file).resize({width,withoutEnlargement:true}).webp({quality:key.startsWith('hero-')?90:key==='hero'?88:85,effort:6}).toFile('dist/assets/'+key+'.webp');
  console.log(key, meta.width, meta.height);
 }
 const h = await sharp(inputs.hero).metadata();

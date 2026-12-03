@@ -28,5 +28,15 @@
     "sourceWidth": 1536,
     "sourceHeight": 1024,
     "asset": "dist/assets/gift.webp"
+  },
+  "hero-fullwidth": {
+    "sourceWidth": 1746,
+    "sourceHeight": 901,
+    "asset": "dist/assets/hero-fullwidth.webp"
+  },
+  "hero-ultrawide": {
+    "sourceWidth": 2014,
+    "sourceHeight": 781,
+    "asset": "dist/assets/hero-ultrawide.webp"
   }
 }
